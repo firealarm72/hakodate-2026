@@ -1,1544 +1,724 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>하코다테 겨울 여행 3박 4일 (2026.12.10 – 12.13)</title>
+  <title>하코다테 3박 4일 겨울 여행 일정표 (12/10–12/13)</title>
   <style>
     :root {
-      --bg: #0c1220;
-      --bg-card: #162135;
-      --bg-card-hover: #1d2b44;
-      --bg-soft: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #eef2f9;
-      --text-muted: #9aa8bf;
-      --text-dim: #73839e;
-      --accent-brick: #e86a58;
-      --accent-brick-soft: rgba(232, 106, 88, 0.15);
-      --accent-gold: #f6c453;
-      --accent-gold-soft: rgba(246, 196, 83, 0.15);
-      --accent-ice: #60b8f8;
-      --accent-ice-soft: rgba(96, 184, 248, 0.15);
-      --accent-pine: #34d399;
-      --accent-pine-soft: rgba(52, 211, 153, 0.14);
-      --accent-purple: #a78bfa;
-      --accent-purple-soft: rgba(167, 139, 250, 0.15);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
-      --radius-lg: 18px;
-      --radius-md: 13px;
-      --radius-sm: 9px;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #14213d;
+      --navy-light: #22345c;
+      --gold: #d49b38;
+      --gold-soft: #fdf6e7;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf4ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(20, 33, 61, 0.06);
     }
 
-    [data-theme="light"] {
-      --bg: #f4f6fa;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fbff;
-      --bg-soft: #eef2f8;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --text: #111827;
-      --text-muted: #4b5563;
-      --text-dim: #6b7280;
-      --accent-brick: #d64937;
-      --accent-brick-soft: rgba(214, 73, 55, 0.10);
-      --accent-gold: #b87900;
-      --accent-gold-soft: rgba(184, 121, 0, 0.12);
-      --accent-ice: #0284c7;
-      --accent-ice-soft: rgba(2, 132, 199, 0.10);
-      --accent-pine: #059669;
-      --accent-pine-soft: rgba(5, 150, 105, 0.10);
-      --accent-purple: #7c3aed;
-      --accent-purple-soft: rgba(124, 58, 237, 0.10);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 72px;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 60px;
     }
 
-    /* Hidden radio inputs for zero-JS-fallback plan switching */
-    .sr-radio {
-      position: fixed;
-      opacity: 0;
-      pointer-events: none;
-      width: 1px;
-      height: 1px;
-      top: 0;
-      left: 0;
-    }
-
-    /* Hero */
-    .hero {
+    /* Hero Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #2a4a73 100%);
+      color: #ffffff;
+      padding: 36px 20px 32px;
+      text-align: center;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(160deg, #0b1428 0%, #152544 55%, #1e3152 100%);
-      color: #f8fafc;
-      padding: 40px 20px 34px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .hero-top-actions {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      z-index: 5;
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #f8fafc;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s ease;
-    }
-
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
-    .hero-inner {
-      max-width: 940px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(246, 196, 83, 0.16);
-      border: 1px solid rgba(246, 196, 83, 0.36);
-      color: #fde68a;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(26px, 4.4vw, 38px);
+    header h1 {
+      font-size: 1.75rem;
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
-    .hero-sub { font-size: 14.5px; color: #cbd5e1; margin-bottom: 16px; }
-
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      color: #f1f5f9;
-      font-weight: 500;
+    header p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
     }
 
-    .hero-art { width: 100%; max-width: 330px; justify-self: end; }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-    /* Sticky Bar */
-    .sticky-bar {
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #f8fafc;
+    }
+
+    /* Sticky Navigation */
+    nav {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(12, 18, 32, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-    }
-
-    [data-theme="light"] .sticky-bar { background: rgba(255, 255, 255, 0.90); }
-
-    .sticky-inner {
-      max-width: 940px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .plan-switcher {
-      display: inline-flex;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-    }
-
-    .plan-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .plan-btn:hover { color: var(--text); }
-
-    /* Pure CSS Active Button States (works even without JS) */
-    #planRadioA:checked ~ .sticky-bar .plan-btn.plan-a {
-      background: var(--accent-brick);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(232, 106, 88, 0.35);
-    }
-    #planRadioB:checked ~ .sticky-bar .plan-btn.plan-b {
-      background: var(--accent-ice);
-      color: #07192b;
-      box-shadow: 0 3px 10px rgba(96, 184, 248, 0.35);
-    }
-    [data-theme="light"] #planRadioB:checked ~ .sticky-bar .plan-btn.plan-b {
-      color: #ffffff;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 4px;
+      padding: 10px 12px;
       overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar { display: none; }
-
-    .nav-chip {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 12.8px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
       white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
     }
-    .nav-chip:hover { background: var(--bg-soft); color: var(--text); }
 
-    /* Container & Sections */
-    .container { max-width: 940px; margin: 0 auto; padding: 24px 20px 0; }
-    section { margin-bottom: 40px; scroll-margin-top: 86px; }
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin: 0 3px;
+      transition: background 0.2s, color 0.2s;
+    }
 
-    .section-head { margin-bottom: 14px; }
-    .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .section-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
+    nav a:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    section {
+      margin-bottom: 32px;
+      scroll-margin-top: 64px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .card {
-      background: var(--bg-card);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+    }
+
+    /* Reservation Cards */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .res-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      box-shadow: var(--shadow);
+    }
+
+    .res-card.highlight {
+      border-top-color: var(--gold);
+    }
+
+    .res-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .res-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .res-detail {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .code-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid #f0d7a7;
+      color: #7c5210;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .copy-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--navy-light);
+    }
+
+    /* Timeline */
+    .day-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .day-header span {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .timeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
     }
 
-    /* Plan Banner */
-    .plan-banner { margin-bottom: 28px; }
-    .plan-banner-top {
+    .event {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
       gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .plan-tag {
-      display: inline-block;
-      font-size: 11.8px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .plan-tag.plan-a { background: var(--accent-brick-soft); color: var(--accent-brick); }
-    .plan-tag.plan-b { background: var(--accent-ice-soft); color: var(--accent-ice); }
-    .plan-banner h2 { font-size: 18.5px; font-weight: 800; margin-bottom: 4px; }
-    .plan-banner p { font-size: 13.8px; color: var(--text-muted); }
-
-    .copy-btn {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .copy-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-
-    .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .overview-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: transform 0.15s ease;
-    }
-    .overview-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .overview-day { font-size: 12px; font-weight: 800; color: var(--accent-gold); display: flex; justify-content: space-between; align-items: center; }
-    .overview-route { font-size: 12.6px; font-weight: 600; line-height: 1.45; }
-    .overview-hotel { margin-top: auto; font-size: 11.5px; color: var(--text-dim); padding-top: 4px; border-top: 1px dashed var(--border); }
-
-    .diff-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-ice-soft);
-      color: var(--accent-ice);
-    }
-
-    /* Reservations */
-    .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .res-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .res-badge { font-size: 11.8px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-    .res-badge.flight { background: var(--accent-ice-soft); color: var(--accent-ice); }
-    .res-badge.hotel { background: var(--accent-brick-soft); color: var(--accent-brick); }
-    .res-badge.ryokan { background: var(--accent-pine-soft); color: var(--accent-pine); }
-
-    .res-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.3px;
-    }
-    .res-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .res-label { color: var(--text-muted); white-space: nowrap; }
-    .res-val { font-weight: 600; text-align: right; }
-    .code-inline {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.2px;
-      background: var(--bg-soft);
-      padding: 2px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-    }
-
-    .alert-box {
-      margin-top: 14px;
-      background: var(--accent-brick-soft);
-      border: 1px solid rgba(232, 106, 88, 0.35);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      font-size: 13.4px;
-      display: flex;
-      gap: 10px;
-    }
-    .alert-box strong { color: var(--accent-brick); }
-
-    /* Day Cards & Timeline */
-    .day-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding-bottom: 18px;
       margin-bottom: 18px;
-      scroll-margin-top: 86px;
+      border-bottom: 1px dashed var(--border);
     }
 
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .day-date-badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .day-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; }
-    .day-subtitle { font-size: 13.2px; color: var(--text-muted); margin-top: 3px; }
-    .day-stay-pill {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      font-size: 12.2px;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .event:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
     }
 
-    .timeline { position: relative; padding-left: 18px; }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 4px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: var(--border-strong);
-    }
-
-    .tl-item {
-      position: relative;
-      display: grid;
-      grid-template-columns: 62px 1fr;
-      gap: 10px;
-      padding: 9px 10px;
-      margin-bottom: 6px;
-      border-radius: var(--radius-md);
-    }
-    .tl-item:hover { background: var(--bg-soft); }
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -18px;
-      top: 17px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 2.5px solid var(--accent-ice);
-    }
-    .tl-item.cat-highlight::before { border-color: var(--accent-gold); background: var(--accent-gold); }
-    .tl-item.cat-food::before { border-color: var(--accent-brick); }
-    .tl-item.cat-stay::before { border-color: var(--accent-pine); }
-    .tl-item.cat-move::before { border-color: var(--text-dim); }
-
-    .tl-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+    .time {
+      flex: 0 0 64px;
       font-weight: 700;
-      color: var(--accent-gold);
+      font-size: 0.9rem;
+      color: var(--accent);
       padding-top: 2px;
     }
-    .tl-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 3px; }
-    .tl-title { font-size: 14.8px; font-weight: 700; }
-    .tl-note { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
-    .tl-transit {
+
+    .event-body {
+      flex: 1;
+    }
+
+    .event-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .event-desc {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .tag {
       display: inline-block;
-      margin-top: 4px;
-      font-size: 12.2px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--bg-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-opt {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-planb {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .tag-choice {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Option list inside timeline */
+    .sub-list {
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .sub-item {
+      background: #f8fafc;
       border: 1px solid var(--border);
-      color: var(--text);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
 
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .tag-highlight { background: var(--accent-gold-soft); color: var(--accent-gold); }
-    .tag-food { background: var(--accent-brick-soft); color: var(--accent-brick); }
-    .tag-stay { background: var(--accent-pine-soft); color: var(--accent-pine); }
-    .tag-move { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
-    .tag-opt { background: var(--accent-purple-soft); color: var(--accent-purple); }
-
-    .day-tip {
-      margin-top: 10px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-soft);
-      border-left: 3px solid var(--accent-ice);
-      font-size: 12.8px;
-      color: var(--text-muted);
+    .sub-item strong {
+      color: var(--navy);
     }
-    .day-tip strong { color: var(--text); }
 
-    /* Tables */
+    .sub-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Table */
     .table-wrap {
       overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
-    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 12.2px; font-weight: 700; color: var(--text-muted); background: var(--bg-soft); white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    .badge-ok { color: var(--accent-pine); font-weight: 700; }
-    .badge-no { color: var(--accent-brick); font-weight: 700; }
-
-    /* Grids */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .rest-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .rest-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .rest-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .rest-name { font-weight: 800; font-size: 14.3px; }
-    .rest-meta { font-size: 12.6px; color: var(--text-muted); }
-    .rest-phone { font-size: 12.3px; color: var(--accent-ice); text-decoration: none; font-family: ui-monospace, monospace; }
-
-    .fee-total {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: var(--accent-gold-soft);
-      border-top: 1px solid var(--border);
-      font-weight: 800;
-      font-size: 14px;
     }
 
-    .tip-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .tip-list li {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-    .tip-list strong { display: block; margin-bottom: 2px; }
-    .tip-list span { color: var(--text-muted); }
-
-    .free-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .free-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-pine-soft); color: var(--accent-pine); font-weight: 600; }
-
-    /* Checklist */
-    .progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .progress-bar-bg { flex: 1; height: 8px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-pine), var(--accent-ice)); transition: width 0.25s ease; }
-    .progress-text { font-size: 13px; font-weight: 700; color: var(--accent-pine); white-space: nowrap; }
-
-    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 13.2px;
-      user-select: none;
-    }
-    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent-pine); flex-shrink: 0; }
-    .check-item.done { opacity: 0.58; text-decoration: line-through; }
-
-    .footer-note {
-      text-align: center;
-      font-size: 12.2px;
-      color: var(--text-dim);
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
     }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(18px);
-      background: #10b981;
-      color: #fff;
-      font-size: 13px;
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--navy);
       font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 100;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Pure CSS Plan Visibility (screen only; print displays both cleanly) */
-    @media screen {
-      #planRadioA:checked ~ .container .only-b,
-      #planRadioA:checked ~ .container .only-b-row { display: none; }
-      #planRadioB:checked ~ .container .only-a,
-      #planRadioB:checked ~ .container .only-a-row { display: none; }
+      white-space: nowrap;
     }
 
-    @media (max-width: 780px) {
-      .hero-inner { grid-template-columns: 1fr; padding-top: 28px; }
-      .hero-art { justify-self: center; max-width: 260px; }
-      .overview-grid { grid-template-columns: repeat(2, 1fr); }
-      .res-grid, .rest-grid, .two-col, .check-grid { grid-template-columns: 1fr; }
-      .plan-switcher { width: 100%; }
-      .plan-btn { flex: 1; text-align: center; font-size: 12.4px; padding: 8px 8px; }
-    }
-    @media (max-width: 480px) {
-      .overview-grid { grid-template-columns: 1fr; }
-      .tl-item { grid-template-columns: 52px 1fr; gap: 8px; padding: 8px 6px; }
+    tr:last-child td {
+      border-bottom: none;
     }
 
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .sticky-bar, .hero-top-actions, .copy-btn, .sr-radio { display: none !important; }
-      body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0; }
-      .card, .day-card, .table-wrap, .rest-card {
-        background: #ffffff !important;
-        color: #111827 !important;
-        border: 1px solid #d1d5db !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .tl-note, .day-subtitle, .section-desc, .rest-meta, .res-label { color: #374151 !important; }
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .checklist li:hover {
+      background: #f1f5f9;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .checklist li.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 540px) {
+      header h1 { font-size: 1.45rem; }
+      .event { flex-direction: column; gap: 4px; }
+      .time { flex: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Pure CSS + JS synced plan state inputs -->
-  <input class="sr-radio" type="radio" name="planToggle" id="planRadioA" value="a" checked />
-  <input class="sr-radio" type="radio" name="planToggle" id="planRadioB" value="b" />
 
-  <header class="hero">
-    <div class="hero-top-actions">
-      <button class="icon-btn" id="themeToggle" type="button">☀️ 라이트</button>
-      <button class="icon-btn" id="printBtn" type="button">🖨️ 인쇄 / PDF</button>
-    </div>
-    <div class="hero-inner">
-      <div>
-        <div class="hero-badge">❄️ HAKODATE WINTER TRIP · 2인 · FINAL</div>
-        <h1>하코다테 겨울 여행<br />3박 4일 최종 일정표</h1>
-        <p class="hero-sub">2026.12.10 (목) – 12.13 (일) · 1안(베이 여유) &amp; 2안(오누마 공원) · 교통비·시간표 포함</p>
-        <div class="hero-pills">
-          <span class="hero-pill">✈️ 제주항공 직항</span>
-          <span class="hero-pill">🏨 라비스타 2박</span>
-          <span class="hero-pill">♨️ 와카마쓰 1박</span>
-          <span class="hero-pill">🎆 크리스마스 판타지 18:00</span>
-        </div>
-      </div>
-
-      <svg class="hero-art" viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="하코다테 베이 야경">
-        <defs>
-          <radialGradient id="fw" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#f6c453" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#f6c453" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <circle cx="88" cy="44" r="32" fill="url(#fw)"/>
-        <g stroke="#fde68a" stroke-width="1.6" stroke-linecap="round">
-          <line x1="88" y1="44" x2="88" y2="24"/><line x1="88" y1="44" x2="104" y2="31"/>
-          <line x1="88" y1="44" x2="108" y2="47"/><line x1="88" y1="44" x2="100" y2="61"/>
-          <line x1="88" y1="44" x2="76" y2="61"/><line x1="88" y1="44" x2="68" y2="46"/>
-          <line x1="88" y1="44" x2="73" y2="31"/>
-        </g>
-        <path d="M0 142 Q65 78 146 114 T340 124 L340 152 L0 152 Z" fill="#172a47"/>
-        <g>
-          <polygon points="82,118 104,103 126,118" fill="#8f2d24"/>
-          <rect x="85" y="118" width="38" height="30" fill="#b84235"/>
-          <rect x="92" y="127" width="8" height="9" rx="1" fill="#fde68a"/>
-          <rect x="108" y="127" width="8" height="9" rx="1" fill="#fde68a"/>
-          <path d="M82 118 L104 103 L126 118" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
-
-          <polygon points="128,118 150,103 172,118" fill="#8f2d24"/>
-          <rect x="131" y="118" width="38" height="30" fill="#c84c3d"/>
-          <rect x="138" y="127" width="8" height="9" rx="1" fill="#fde68a"/>
-          <rect x="154" y="127" width="8" height="9" rx="1" fill="#fde68a"/>
-          <path d="M128 118 L150 103 L172 118" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
-        </g>
-        <g>
-          <polygon points="262,58 236,106 288,106" fill="#166534"/>
-          <polygon points="262,80 230,126 294,126" fill="#15803d"/>
-          <polygon points="262,100 224,148 300,148" fill="#16a34a"/>
-          <polygon points="262,46 265,54 273,54 266,59 269,66 262,61 255,66 258,59 251,54 259,54" fill="#f6c453"/>
-          <circle cx="255" cy="92" r="2.5" fill="#f87171"/><circle cx="270" cy="96" r="2.5" fill="#fde68a"/>
-          <circle cx="248" cy="116" r="2.5" fill="#60b8f8"/><circle cx="266" cy="118" r="2.5" fill="#f87171"/>
-          <circle cx="244" cy="136" r="2.5" fill="#fde68a"/><circle cx="262" cy="136" r="2.5" fill="#60b8f8"/>
-          <circle cx="282" cy="137" r="2.5" fill="#f87171"/>
-        </g>
-        <rect x="0" y="148" width="340" height="52" fill="#091326"/>
-        <rect x="92" y="158" width="14" height="3" rx="1.5" fill="#fde68a" opacity="0.45"/>
-        <rect x="138" y="162" width="16" height="3" rx="1.5" fill="#fde68a" opacity="0.4"/>
-        <rect x="246" y="160" width="32" height="4" rx="2" fill="#f6c453" opacity="0.5"/>
-        <rect x="252" y="170" width="20" height="3" rx="1.5" fill="#f87171" opacity="0.45"/>
-      </svg>
+  <header>
+    <h1>❄️ 하코다테 3박 4일 여행 일정표</h1>
+    <p>2026.12.10 (목) – 12.13 (일) · 겨울 일루미네이션 &amp; 온천 여행</p>
+    <div class="hero-badges">
+      <span class="hero-badge">🏨 라 비스타 하코다테 베이 (2박)</span>
+      <span class="hero-badge">♨️ 갓포 료칸 와카마쓰 (1박)</span>
     </div>
   </header>
 
-  <nav class="sticky-bar" aria-label="버전 선택 및 이동">
-    <div class="sticky-inner">
-      <div class="plan-switcher" role="tablist">
-        <label class="plan-btn plan-a" id="btnPlanA" for="planRadioA" role="tab" tabindex="0">✨ 1안 · 베이 여유 (추천)</label>
-        <label class="plan-btn plan-b" id="btnPlanB" for="planRadioB" role="tab" tabindex="0">🚆 2안 · 오누마 공원</label>
-      </div>
-      <div class="nav-links">
-        <a class="nav-chip" href="#reservation">🧾 예약</a>
-        <a class="nav-chip" href="#day1">1일차</a>
-        <a class="nav-chip" href="#day2">2일차</a>
-        <a class="nav-chip" id="navDay3" href="#day3a">3일차</a>
-        <a class="nav-chip" href="#day4">4일차</a>
-        <a class="nav-chip" href="#transit">🚆 시간표·스이카</a>
-        <a class="nav-chip" href="#meals">🍽️ 식당</a>
-        <a class="nav-chip" href="#fees">💴 입장료</a>
-        <a class="nav-chip" href="#checklist">✅ 체크</a>
-      </div>
-    </div>
+  <nav>
+    <a href="#reservations">🧾 예약현황</a>
+    <a href="#day1">1일차 (목)</a>
+    <a href="#day2">2일차 (금)</a>
+    <a href="#day3">3일차 (토)</a>
+    <a href="#day4">4일차 (일)</a>
+    <a href="#meals">🍽️ 식사요약</a>
+    <a href="#checklist">✅ 체크리스트</a>
   </nav>
 
-  <main class="container">
+  <main>
 
-    <!-- Overview Card -->
-    <div class="card plan-banner">
-      <div class="plan-banner-top">
-        <div class="only-a">
-          <span class="plan-tag plan-a">✨ 1안 · 시내·베이 여유 버전 (기본 추천)</span>
-          <h2>불필요한 왕복 없이 베이 쇼핑 → 유노카와 직행</h2>
-          <p>1일차 럭키 삐에로 간식 &amp; 18:00 불꽃놀이 → 2일차 모토마치~고료카쿠 일직선 → 3일차 베이 쇼핑·아지사이 구레나이점 후 와카마쓰</p>
-        </div>
-        <div class="only-b">
-          <span class="plan-tag plan-b">🚆 2안 · 오누마 국정공원 추가 버전</span>
-          <h2>호텔 무료 짐 보관 + 도보 15분 역 이동으로 락커비 0원</h2>
-          <p>1일차에 베이 창고를 미리 둘러보고, 3일차 오전 JR로 오누마 설경·누마노야 당고 후 아지사이 구레나이점(또는 지요켄) 식사 → 와카마쓰</p>
-        </div>
-        <button class="copy-btn" id="copyBtn" type="button">📋 카톡 공유용 복사</button>
-      </div>
-
-      <div class="overview-grid">
-        <a class="overview-card" href="#day1">
-          <div class="overview-day"><span>1일차 · 12/10 (목)</span><span class="diff-pill only-b">베이 추가</span></div>
-          <div class="overview-route only-a">🛬 도착 → 🍔 럭키 삐에로 → 🎆 불꽃놀이 → 🍣 후쿠즈시 → 🌃 야경</div>
-          <div class="overview-route only-b">🛬 도착 → 🍔 럭키 삐에로·창고 → 🎆 불꽃놀이 → 🍣 후쿠즈시 → 🌃 야경</div>
-          <div class="overview-hotel">🏨 라비스타 하코다테 베이</div>
-        </a>
-        <a class="overview-card" href="#day2">
-          <div class="overview-day"><span>2일차 · 12/11 (금)</span></div>
-          <div class="overview-route">🦀 아침시장 → ⛪ 모토마치 → 🍛 오쿠시바 → ⭐ 고료카쿠 → 🐑 지비에 히츠지테이</div>
-          <div class="overview-hotel">🏨 라비스타 하코다테 베이</div>
-        </a>
-        <a class="overview-card" id="ovDay3" href="#day3a">
-          <div class="overview-day"><span>3일차 · 12/12 (토)</span><span class="diff-pill only-b">JR 오누마</span></div>
-          <div class="overview-route only-a">🍳 조식 → 🛍️ 창고 쇼핑 → 🍜 아지사이 구레나이점 → 🐒 원숭이 온천 → ♨️ 와카마쓰</div>
-          <div class="overview-route only-b">🚶 도보 역 이동 → 🚆 오누마·당고 → 🍜 구레나이점/지요켄 → 🐒 원숭이 → ♨️ 와카마쓰</div>
-          <div class="overview-hotel">♨️ 갓포 료칸 와카마쓰</div>
-        </a>
-        <a class="overview-card" href="#day4">
-          <div class="overview-day"><span>4일차 · 12/13 (일)</span></div>
-          <div class="overview-route">🍚 료칸 조식 → ⛪ 수도원 왕복(짐 보관) → ⛩️ 신사·족욕 → 🛫 공항 귀국</div>
-          <div class="overview-hotel">✈️ 인천 19:30 도착</div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 1. Reservation -->
-    <section id="reservation">
-      <div class="section-head">
-        <h2 class="section-title">🧾 예약 현황 &amp; 결제 주의사항</h2>
-        <p class="section-desc">확정된 항공·숙소 정보 (인쇄 시 한눈에 확인 가능)</p>
-      </div>
-
+    <!-- Reservations -->
+    <section id="reservations">
+      <h2 class="section-title">🧾 숙소 예약 현황</h2>
       <div class="res-grid">
-        <div class="card">
-          <div class="res-card-head"><strong>✈️ 항공편 (제주항공 직항)</strong><span class="res-badge flight">2인 왕복</span></div>
-          <div class="res-row"><span class="res-label">가는 편 (12/10 목)</span><span class="res-val">인천 13:10 → 하코다테 15:30</span></div>
-          <div class="res-row"><span class="res-label">오는 편 (12/13 일)</span><span class="res-val">하코다테 16:30 → 인천 19:30</span></div>
-          <div class="res-row"><span class="res-label">공항 도착 권장</span><span class="res-val">14:30 출국 수속 시작</span></div>
+        <div class="res-card">
+          <h3>라 비스타 하코다테 베이</h3>
+          <div class="res-meta">12/10 (목) – 12/12 (토) · 2박 · 베이에어리어</div>
+          <div class="res-detail"><strong>특징:</strong> 조식(카이센동) 유명 · 최상층 천연온천</div>
+          <div class="res-detail"><strong>동선:</strong> 가네모리 아카렌가 창고 &amp; 크리스마스 트리 도보 이동</div>
         </div>
 
-        <div class="card">
-          <div class="res-card-head"><strong>🏨 라비스타 하코다테 베이</strong><span class="res-badge hotel">12/10–12 · 2박</span></div>
-          <div class="res-row"><span class="res-label">객실 · 식사</span><span class="res-val">스탠다드 트윈 · 조식 미포함</span></div>
-          <div class="res-row"><span class="res-label">예약번호 (아고다)</span><span class="res-val"><span class="code-inline">1800309888</span></span></div>
-          <div class="res-row"><span class="res-label">무료 취소 기한</span><span class="res-val">12/3 (목)까지</span></div>
-        </div>
-
-        <div class="card" style="grid-column: 1 / -1;">
-          <div class="res-card-head"><strong>♨️ 갓포 료칸 와카마쓰 (유노카와)</strong><span class="res-badge ryokan">12/12–13 · 1박</span></div>
-          <div class="res-row"><span class="res-label">객실 · 식사</span><span class="res-val">신관 화실 12.5다다미 오션뷰 · 가이세키 석식 &amp; 조식 포함</span></div>
-          <div class="res-row"><span class="res-label">예약번호 (잇큐)</span><span class="res-val"><span class="code-inline">IK1747243170</span> · 체크인 15:00–18:00 / 체크아웃 11:00</span></div>
-        </div>
-      </div>
-
-      <div class="alert-box">
-        <span>⚠️</span>
-        <div>
-          <strong>현금 vs 카드 필수 주의:</strong> 와카마쓰 현장 결제(연료할증 1,100엔 + 입탕세 1인 150엔)는 <strong>현금 불가(카드·교통계 IC·QR만 가능)</strong>입니다. 반대로 열대식물원 입장료(300엔)·먹이(100엔)는 <strong>현금만 가능</strong>하니 소액 엔화를 따로 챙기세요.
+        <div class="res-card highlight">
+          <h3>갓포 료칸 와카마쓰 (유노카와)</h3>
+          <div class="res-meta">12/12 (토) – 12/13 (일) · 1박 · 유노카와 온천</div>
+          <div class="res-detail"><strong>객실:</strong> 신관 일본식방 10+6 다다미 (오션뷰/금연)</div>
+          <div class="res-detail"><strong>식사:</strong> 가이세키 석식 &amp; 조식 포함</div>
+          <div class="res-detail"><strong>시간:</strong> 체크인 15:00–18:00 / 체크아웃 11:00</div>
+          <div class="code-box">
+            <span>잇큐 예약번호: <span id="res-code">IK1747353930</span></span>
+            <button class="copy-btn" onclick="copyCode()">복사</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Detailed Itinerary -->
-    <section id="itinerary">
-      <div class="section-head">
-        <h2 class="section-title">📅 일차별 상세 일정 (교통비 포함)</h2>
-        <p class="section-desc">모든 대중교통 요금은 2인 합산, 택시 요금은 차량 1대 기준입니다. (겨울 눈길·정체 시 택시 10~20% 변동 가능)</p>
+    <!-- Day 1 -->
+    <section id="day1">
+      <div class="day-header">
+        <h2>Day 1 · 12월 10일 (목)</h2>
+        <span>베이에어리어 · 크리스마스 판타지 · 야경</span>
       </div>
-
-      <!-- DAY 1 -->
-      <article class="day-card" id="day1">
-        <div class="day-header">
-          <div>
-            <div class="day-date-badge"><span>DAY 1 · 12/10 (목)</span><span class="diff-pill only-b">2안: 창고 구경 추가</span></div>
-            <h3 class="day-title">도착 · 럭키 삐에로 간식 · 크리스마스 판타지</h3>
-            <p class="day-subtitle">호텔 바로 옆 버거로 가볍게 허기를 채우고 18:00 불꽃놀이를 여유롭게 감상</p>
+      <div class="timeline">
+        <div class="event">
+          <div class="time">오후</div>
+          <div class="event-body">
+            <div class="event-title">✈️ 하코다테 도착 &amp; 숙소 체크인</div>
+            <div class="event-desc">라 비스타 하코다테 베이 체크인 후 베이에어리어·가네모리 아카렌가 창고 산책.</div>
           </div>
-          <span class="day-stay-pill">🏨 라비스타 1박</span>
         </div>
 
-        <div class="timeline">
-          <div class="tl-item cat-move">
-            <div class="tl-time">15:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🛬 하코다테 공항 도착</span><span class="tag tag-move">입국</span></div>
-              <div class="tl-note">입국심사·수하물 수령 약 30~40분</div>
-            </div>
+        <div class="event">
+          <div class="time">18:00</div>
+          <div class="event-body">
+            <div class="event-title">🎄 하코다테 크리스마스 판타지 점등 &amp; 불꽃놀이</div>
+            <div class="event-desc">아카렌가 창고 앞 해상 크리스마스 트리 점등 및 불꽃놀이 감상.</div>
           </div>
+        </div>
 
-          <div class="tl-item cat-stay">
-            <div class="tl-time">16:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🏨 라비스타 하코다테 베이 체크인</span><span class="tag tag-stay">숙소</span></div>
-              <div class="tl-note">짐 정리 후 방한복 착용</div>
-              <div class="tl-transit">🚕 공항→호텔 택시 약 3,800~4,100엔 (20~25분) · 🚌 공항 셔틀 2인 1,400엔 (약 30분, 현금/카드 터치)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-food">
-            <div class="tl-time">16:45</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍔 럭키 삐에로 베이에어리어점 간식</span><span class="tag tag-food">신규 추가</span></div>
-              <div class="tl-note">호텔 바로 옆 · 19:00 스시 저녁 전이므로 차이니즈 치킨버거 1개·감자튀김 가볍게 나눠 먹기 <span class="only-b">· <strong>[2안]</strong> 바로 옆 카네모리 아카렌가 창고·스나플스도 이때 구경</span></div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">17:45</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🎆 하코다테 크리스마스 판타지</span><span class="tag tag-highlight">핵심 이벤트</span></div>
-              <div class="tl-note">호텔 바로 앞 해변 · <strong>18:00 불꽃놀이</strong> → <strong>18:30 레드 트리 점등</strong>(약 15분) · 따뜻한 스프 바</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-food">
-            <div class="tl-time">18:50</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍣 저녁: 다이몬 후쿠즈시</span><span class="tag tag-food">사전 예약 필수</span></div>
-              <div class="tl-note">19:00 예약 권장 · 제철 홋카이도 스시</div>
-              <div class="tl-transit">🚕 베이→다이몬 택시 700엔 (5분) · 🚋 시덴 2인 500엔 (15분)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">20:10</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🌃 하코다테산 야경 로프웨이</span><span class="tag tag-opt">맑을 시 선택</span></div>
-              <div class="tl-note">왕복 1,800엔 · 동계 로프웨이 막차(보통 상행 20:30 / 하행 21:00경) 당일 공식 안내 확인 → 21:15 호텔 13층 대욕장</div>
-              <div class="tl-transit">🚕 다이몬→산로쿠역 택시 700~900엔 (5분 · 겨울 빙판 오르막 주의)</div>
+        <div class="event">
+          <div class="time">18:50</div>
+          <div class="event-body">
+            <div class="event-title">🍣 저녁: 스시 <span class="tag tag-choice">당일 선택</span></div>
+            <div class="event-desc">당일 컨디션과 웨이팅·로프웨이 일정에 맞춰 아래 3곳 중 선택하여 방문합니다.</div>
+            <div class="sub-list">
+              <div class="sub-item">
+                <strong>Marukatsu Suisan (마루카츠 수산)</strong>
+                <div class="sub-meta">라비스타 바로 옆(하코다테 베이 미식 클럽) · 회전초밥 · 16:30–21:00</div>
+                <div>불꽃놀이 후 이동 없이 바로 식사 가능해 로프웨이 탑승에 가장 유리.</div>
+              </div>
+              <div class="sub-item">
+                <strong>Sushi Nayuta (스시 나유타)</strong>
+                <div class="sub-meta">하코다테역 앞 와카마쓰초 · 카운터 정통 스시 · 18:00–22:00</div>
+                <div>차분하게 제철 스시를 즐기고 싶을 때 추천.</div>
+              </div>
+              <div class="sub-item">
+                <strong>Hakodate Sushi (하코다테 스시)</strong>
+                <div class="sub-meta">하코다테역 인근 호텔 테트라 2층 · 17:00–20:30</div>
+                <div>마감이 다소 이르므로 19:00 전후 방문 권장.</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="day-tip"><strong>☁️ 날씨 플랜 B:</strong> 1일차 저녁에 흐리거나 시간이 빠듯하면 호텔 13층 온천에서 쉬고, 2일차 저녁 식사 후 하코다테산에 오르세요.</div>
-      </article>
-
-      <!-- DAY 2 -->
-      <article class="day-card" id="day2">
-        <div class="day-header">
-          <div>
-            <div class="day-date-badge">DAY 2 · 12/11 (금) · 1안/2안 공통</div>
-            <h3 class="day-title">아침시장 · 모토마치 · 고료카쿠 노을 · 양갈비</h3>
-            <p class="day-subtitle">서쪽(모토마치)에서 동쪽(고료카쿠)으로 왕복 없는 일직선 동선</p>
-          </div>
-          <span class="day-stay-pill">🏨 라비스타 2박</span>
-        </div>
-
-        <div class="timeline">
-          <div class="tl-item cat-food">
-            <div class="tl-time">08:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🦀 아침: 하코다테 아침시장 (차무)</span><span class="tag tag-food">아침</span></div>
-              <div class="tl-note">생우니 이쿠라동 · 이카소멘 (부정기 휴무이므로 전날 영업 여부 확인)</div>
-              <div class="tl-transit">🚶 라비스타→아침시장 도보 약 10~12분</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">09:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">⛪ 모토마치 산책 &amp; 하치만자카</span><span class="tag tag-highlight">핵심 명소</span></div>
-              <div class="tl-note">구 하코다테구 공회당 · 구 영국영사관(2관 공통권 1인 500엔) · 교회 거리 · 하치만자카</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-food">
-            <div class="tl-time">11:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍛 점심: 오쿠시바 상점 (스프카레)</span><span class="tag tag-food">점심</span></div>
-              <div class="tl-note">야나가와초 · 새우 국물 베이스 스프카레</div>
-              <div class="tl-transit">🚋 모토마치→고료카쿠 방면 시덴 2인 500~600엔 (약 20분) · 🚕 택시 약 1,500~1,800엔</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">14:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🏯 고료카쿠 공원 &amp; 하코다테 부교쇼</span><span class="tag tag-highlight">산책</span></div>
-              <div class="tl-note">눈 덮인 별 모양 요새 산책 · 부교쇼(1인 500엔, 17시 마감) · 롯카테이 고료카쿠점 카페 휴식</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">15:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">⭐ 고료카쿠 타워 일몰 &amp; 호시노유메 점등</span><span class="tag tag-highlight">하이라이트</span></div>
-              <div class="tl-note">12월 일몰 16시경 · 해자에 별 모양 조명 점등 감상 (편의점 예매권 1인 1,080엔 추천)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-food">
-            <div class="tl-time">18:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🐑 저녁: 지비에 다이몬 히츠지테이</span><span class="tag tag-food">추천 메인</span><span class="tag tag-opt">옵션: 히츠지테이 본점</span></div>
-              <div class="tl-note"><strong>메인:</strong> 지비에 다이몬 히츠지테이 (구워주는 생양고기·지비에 · 구글 지도 예약 가능 · 17:00–23:30)<br /><strong>옵션:</strong> 히츠지테이 본점 (다이몬요코초 맞은편 · 16:30 오픈이라 이른 저녁에 유리)</div>
-              <div class="tl-transit">🚋 고료카쿠→다이몬 시덴 2인 500엔 (약 15분) · 🚕 택시 약 1,400~1,600엔</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">19:45</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">✨ 하치만자카 야경 또는 하코다테산</span><span class="tag tag-opt">선택 / 플랜 B</span></div>
-              <div class="tl-note">하치만자카 일루미네이션은 22시까지 점등 · 1일차에 산을 못 갔다면 이때 등정</div>
-              <div class="tl-transit">🚕 다이몬→베이·모토마치 택시 700엔 (5분) · 🚋 시덴 2인 500엔</div>
-            </div>
+        <div class="event">
+          <div class="time">20:10</div>
+          <div class="event-body">
+            <div class="event-title">🌃 하코다테산 야경 로프웨이 <span class="tag tag-opt">맑을 시 선택</span></div>
+            <div class="event-desc">식사 위치에 따라 택시로 산로쿠역 이동 후 등정. (날씨가 흐리면 2일차로 순연)</div>
           </div>
         </div>
-      </article>
-
-      <!-- DAY 3 (PLAN A) -->
-      <article class="day-card only-a" id="day3a">
-        <div class="day-header">
-          <div>
-            <div class="day-date-badge">DAY 3 · 12/12 (토) · ✨ 1안 (시내·베이 여유)</div>
-            <h3 class="day-title">베이 쇼핑 · 아지사이 구레나이점 · 와카마쓰</h3>
-            <p class="day-subtitle">1일차에 럭키 삐에로를 먹었으므로 3일차 점심은 호텔 바로 옆 아지사이 구레나이점에서 여유롭게 식사</p>
-          </div>
-          <span class="day-stay-pill">♨️ 와카마쓰 1박</span>
-        </div>
-
-        <div class="timeline">
-          <div class="tl-item cat-food">
-            <div class="tl-time">08:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍳 라비스타 조식 뷔페</span><span class="tag tag-opt">선택</span></div>
-              <div class="tl-note">1인 3,850엔 · 체크인 시 추가 여부 확인</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">09:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🛍️ 카네모리 아카렌가 창고 &amp; 오르골당</span><span class="tag tag-highlight">베이 쇼핑</span></div>
-              <div class="tl-note">호텔 바로 앞 · 스나플스 치즈 오믈렛, 하코다테 오르골당 쇼핑</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-food">
-            <div class="tl-time">11:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍜 체크아웃(짐 보관) → 점심: 아지사이 구레나이점</span><span class="tag tag-food">메인</span><span class="tag tag-opt">옵션: 지요켄</span></div>
-              <div class="tl-note">라비스타 바로 옆 건물(하코다테 베이 미식 클럽) · 11:00 오픈 맞춰 시오라멘 식사 (로컬 노포를 원하면 다이몬 <strong>지요켄</strong> 11:00–13:30 선택)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-move">
-            <div class="tl-time">13:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🚕 짐 찾기 → 유노카와(와카마쓰) 이동</span><span class="tag tag-move">이동</span></div>
-              <div class="tl-note">캐리어 이동 구간이라 택시 강력 추천</div>
-              <div class="tl-transit">🚕 라비스타→와카마쓰 택시 약 2,100~2,500엔 (15~20분) · 🚌 버스 2인 580~620엔 (약 28분)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">14:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🐒 하코다테시 열대식물원 (원숭이 온천)</span><span class="tag tag-highlight">겨울 한정</span></div>
-              <div class="tl-note">와카마쓰에 짐 맡기고 도보 이동 · <strong>16:30 폐원</strong> · 입장료 300엔 <strong>현금만 가능</strong></div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-stay">
-            <div class="tl-time">15:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">♨️ 와카마쓰 체크인 &amp; 가이세키 석식</span><span class="tag tag-stay">료칸 하이라이트</span></div>
-              <div class="tl-note">쓰가루 해협 오션뷰 온천 + 가이세키 석식 (현장 결제 카드·IC·QR만 가능)</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- DAY 3 (PLAN B) -->
-      <article class="day-card only-b" id="day3b">
-        <div class="day-header">
-          <div>
-            <div class="day-date-badge"><span>DAY 3 · 12/12 (토)</span><span class="diff-pill">🚆 2안 · JR 오누마 공원</span></div>
-            <h3 class="day-title">오누마 국정공원 설경 · 아지사이 구레나이점 · 와카마쓰</h3>
-            <p class="day-subtitle">코인락커 대신 호텔 프런트 무료 보관 후 도보 15분으로 역 이동 — 락커비·택시비 절약</p>
-          </div>
-          <span class="day-stay-pill">♨️ 와카마쓰 1박</span>
-        </div>
-
-        <div class="timeline">
-          <div class="tl-item cat-move">
-            <div class="tl-time">08:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🚶 라비스타 체크아웃(프런트 무료 보관) → 하코다테역 도보</span><span class="tag tag-move">도보 15분</span></div>
-              <div class="tl-note">캐리어를 호텔에 맡기고 몸만 가볍게 도보 이동 (08:23 보통열차 탈 경우 07:55 출발 / 08:56 특급은 08:25 출발)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-move">
-            <div class="tl-time">08:23</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🚆 JR 하코다테역 → 오누마코엔역</span><span class="tag tag-highlight">종이 승차권 필수</span></div>
-              <div class="tl-note"><strong>추천:</strong> 08:23 보통열차(09:10 착 · 2인 1,360엔)가 08:56 특급(09:24 착 · 2인 3,680엔)보다 14분 일찍 도착하고 저렴합니다.<br />⚠️ <strong>스이카 사용 불가 구간</strong> — 역 발권기/창구에서 종이 티켓 구매 필수</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">09:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🏞️ 오누마 국정공원 설경 산책 &amp; 누마노야 당고</span><span class="tag tag-highlight">2안 핵심</span></div>
-              <div class="tl-note">역 도보 5분 · 오시마(섬 순회) 코스 약 50분 · 11:15 역 앞 노포 <strong>누마노야</strong> 당고 간식</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-move">
-            <div class="tl-time">12:07</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🚆 JR 오누마코엔역 → 하코다테역 복귀</span><span class="tag tag-move">특급 / 보통 선택</span></div>
-              <div class="tl-note"><strong>지요켄 점심 시:</strong> 12:07 특급 호쿠토 6호 (12:33 착 · 2인 3,680엔)<br /><strong>구레나이점 가성비:</strong> 12:20 보통열차 (13:05 착 · 2인 1,360엔)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-food">
-            <div class="tl-time">12:50</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍜 점심: 아지사이 구레나이점</span><span class="tag tag-food">메인</span><span class="tag tag-opt">옵션: 지요켄</span></div>
-              <div class="tl-note"><strong>메인:</strong> 도보 15분으로 호텔 복귀 후 바로 옆 <strong>아지사이 구레나이점</strong> 식사 (브레이크 타임 없음)<br /><strong>옵션:</strong> 12:07 특급 하차 후 역 앞 다이몬 <strong>지요켄</strong> (13:30 마감 엄수) 식사 후 호텔로 도보 복귀</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-move">
-            <div class="tl-time">13:50</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🚕 호텔 짐 회수 → 유노카와(와카마쓰) 이동</span><span class="tag tag-move">이동</span></div>
-              <div class="tl-transit">🚕 라비스타→와카마쓰 택시 약 2,100~2,500엔 (15~20분)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-stay">
-            <div class="tl-time">14:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🐒 열대식물원 &amp; 15:30 와카마쓰 체크인</span><span class="tag tag-stay">온천 · 가이세키</span></div>
-              <div class="tl-note">료칸에 짐 맡기고 원숭이 온천(현금 300엔, 16:30 폐원) → 15:30 체크인 &amp; 가이세키 석식</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- DAY 4 -->
-      <article class="day-card" id="day4">
-        <div class="day-header">
-          <div>
-            <div class="day-date-badge">DAY 4 · 12/13 (일) · 1안/2안 공통</div>
-            <h3 class="day-title">료칸 휴식 · 료칸 짐 보관 후 수도원 왕복 · 귀국</h3>
-            <p class="day-subtitle">택시 대기 대신 와카마쓰에 캐리어를 맡기고 수도원을 먼저 다녀온 뒤 공항으로 여유롭게 이동</p>
-          </div>
-          <span class="day-stay-pill">✈️ 16:30 출발</span>
-        </div>
-
-        <div class="timeline">
-          <div class="tl-item cat-stay">
-            <div class="tl-time">08:00</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🍚 료칸 조식 &amp; 아침 온천</span><span class="tag tag-stay">휴식</span></div>
-              <div class="tl-note">오션뷰 객실·온천 휴식 (10:42 버스 탑승 시 10:30 체크아웃 / 택시 이용 시 11:00 체크아웃)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">10:42</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">⛪ 트라피스틴 수도원 왕복 (료칸 짐 보관)</span><span class="tag tag-highlight">버스·택시 선택</span></div>
-              <div class="tl-note">무료 입장 · 마들렌 &amp; 버터 쿠키 구매 · 관람 약 40~50분</div>
-              <div class="tl-transit">🚌 5계통 버스(스이카 가능): 유노카와 <strong>10:42→11:00</strong> / 복귀 <strong>12:10→12:28</strong> (2인 왕복 1,200엔, 편도 18분)<br />🚕 택시: 편도 약 1,400~1,500엔 (8~10분 · 11:00 택시 출발 후 복귀만 12:10 버스 조합도 추천)</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-highlight">
-            <div class="tl-time">12:30</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">⛩️ 유쿠라 신사 &amp; 유노카와 무료 족욕탕</span><span class="tag tag-highlight">산책</span></div>
-              <div class="tl-note">수도원 복귀 후 남은 시간에 맞춰 여유롭게 산책 · 족욕 무료(수건 지참) · 긴게쓰 당고 선택</div>
-            </div>
-          </div>
-
-          <div class="tl-item cat-move">
-            <div class="tl-time">13:20</div>
-            <div>
-              <div class="tl-title-row"><span class="tl-title">🛫 료칸 짐 회수 → 하코다테 공항 이동</span><span class="tag tag-move">공항 이동</span></div>
-              <div class="tl-note">공항 도착 후 '구루메 포트' 점심 식사 &amp; 면세 쇼핑 → 14:30 출국 수속 (16:30 출발 → 19:30 인천)</div>
-              <div class="tl-transit">🚌 테이산 공항 셔틀(8분 · 2인 600엔 · 스이카 불가, 현금/카드 터치): <strong>13:22 / 13:32 / 13:42</strong><br />🚌 5계통 버스(9분 · 2인 600엔 · 스이카 가능): <strong>13:42→13:51</strong> · 🚕 택시 약 1,400~2,000엔 (7~10분)</div>
-            </div>
-          </div>
-        </div>
-      </article>
+      </div>
     </section>
 
-    <!-- 3. Timetables & Suica -->
-    <section id="transit">
-      <div class="section-head">
-        <h2 class="section-title">🚆 공식 시간표 &amp; 스이카(애플페이·실물) 사용 가이드</h2>
-        <p class="section-desc">2026년 12월 동계 다이어 기준 (출발 전날 공식 운행 여부 최종 확인 권장)</p>
+    <!-- Day 2 -->
+    <section id="day2">
+      <div class="day-header">
+        <h2>Day 2 · 12월 11일 (금)</h2>
+        <span>오누마 공원 · 고료카쿠 · 징기스칸 · 쇼핑/야경</span>
       </div>
-
-      <div class="two-col">
-        <div class="table-wrap" style="margin-bottom:0;">
-          <table>
-            <thead>
-              <tr><th colspan="4">🚆 3일차(2안) JR 하코다테 ↔ 오누마코엔 (스이카 불가)</th></tr>
-              <tr><th>구간</th><th>시간</th><th>열차</th><th>1인 편도</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>하코다테 → 오누마</td><td><strong>08:23 → 09:10</strong></td><td>보통 (47분)</td><td>680엔</td></tr>
-              <tr><td>하코다테 → 오누마</td><td><strong>08:56 → 09:24</strong></td><td>특급 호쿠토 5호 (28분)</td><td>1,840엔</td></tr>
-              <tr><td>하코다테 → 오누마</td><td>10:05 → 10:33</td><td>특급 호쿠토 7호 (28분)</td><td>1,840엔</td></tr>
-              <tr><td>오누마 → 하코다테</td><td><strong>12:07 → 12:33</strong></td><td>특급 호쿠토 6호 (26분)</td><td>1,840엔</td></tr>
-              <tr><td>오누마 → 하코다테</td><td><strong>12:20 → 13:05</strong></td><td>보통 (45분)</td><td>680엔</td></tr>
-              <tr><td>오누마 → 하코다테</td><td>13:09 발</td><td>특급 호쿠토 8호 (26분)</td><td>1,840엔</td></tr>
-            </tbody>
-          </table>
+      <div class="timeline">
+        <div class="event">
+          <div class="time">오전</div>
+          <div class="event-body">
+            <div class="event-title">🚆 라비스타 조식 &amp; 오누마 공원 JR 당일치기</div>
+            <div class="event-desc">조식 후 하코다테역에서 JR 열차로 오누마 공원 이동, 겨울 설경 산책.</div>
+          </div>
         </div>
 
-        <div class="table-wrap" style="margin-bottom:0;">
-          <table>
-            <thead>
-              <tr><th colspan="3">🚌 4일차 유노카와 온천 정류장 버스 시간표</th></tr>
-              <tr><th>노선 (소요 · 1인)</th><th>출발 시각</th><th>결제 수단</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>유노카와 → 수도원</strong><br />5계통 (18분 · 300엔)</td>
-                <td><strong>10:42</strong> / 11:42 / 12:42</td>
-                <td>스이카 · 현금</td>
-              </tr>
-              <tr>
-                <td><strong>수도원 → 유노카와</strong><br />5계통 (18분 · 300엔)</td>
-                <td>11:10 / <strong>12:10</strong> / 13:10</td>
-                <td>스이카 · 현금</td>
-              </tr>
-              <tr>
-                <td><strong>유노카와 → 공항</strong><br />테이산 셔틀 (8분 · 300엔)</td>
-                <td>12:42 / <strong>13:22 / 13:32 / 13:42</strong> / 14:32</td>
-                <td>현금 · 카드/애플페이 터치<br /><span class="badge-no">(스이카 불가)</span></td>
-              </tr>
-              <tr>
-                <td><strong>유노카와 → 공항</strong><br />5계통 (9분 · 300엔)</td>
-                <td><strong>13:42 → 13:51</strong></td>
-                <td>스이카 · 현금</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="event">
+          <div class="time">점심</div>
+          <div class="event-body">
+            <div class="event-title">🍜 점심: 아지사이 라멘 (고료카쿠 본점) 또는 럭키 피에로</div>
+            <div class="event-desc">고료카쿠 지역으로 이동해 하코다테 대표 시오 라멘 또는 럭키 피에로 버거 식사.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">15:30</div>
+          <div class="event-body">
+            <div class="event-title">⭐ 고료카쿠 타워 일몰 &amp; 호시노유메 점등</div>
+            <div class="event-desc">전망대에서 별 모양 성곽의 일몰과 겨울 일루미네이션(호시노유메) 감상.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">18:00</div>
+          <div class="event-body">
+            <div class="event-title">🐑 저녁: 징기스칸 다이코쿠 하코다테 고료가쿠점</div>
+            <div class="event-desc">고료카쿠 타워 인근 혼초 번화가 도보 이동 · 영업시간 16:00–23:30. 다이몬까지 내려가지 않고 고료카쿠에서 저녁까지 깔끔하게 해결.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">19:45</div>
+          <div class="event-body">
+            <div class="event-title">🛒 MEGA 돈키호테 하코다테점 쇼핑 <span class="tag tag-opt">옵션</span></div>
+            <div class="event-desc">영업시간 09:00–24:00 · 고료카쿠 저녁 식사 후 택시로 들렀다가 숙소(라비스타)로 복귀하는 효율적인 동선.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">19:45</div>
+          <div class="event-body">
+            <div class="event-title">✨ 하치만자카 야경 또는 하코다테산 <span class="tag tag-planb">선택 / 플랜 B</span></div>
+            <div class="event-desc">하치만자카 일루미네이션 22:00까지 점등. 1일차에 하코다테산을 못 갔다면 이때 등정.</div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="table-wrap" style="margin-top:14px;">
+    <!-- Day 3 -->
+    <section id="day3">
+      <div class="day-header">
+        <h2>Day 3 · 12월 12일 (토)</h2>
+        <span>아침시장 · 모토마치 · 유노카와 료칸</span>
+      </div>
+      <div class="timeline">
+        <div class="event">
+          <div class="time">오전</div>
+          <div class="event-body">
+            <div class="event-title">🦀 라비스타 체크아웃 &amp; 하코다테 아침시장 · 모토마치</div>
+            <div class="event-desc">아침시장 구경 및 모토마치 언덕·교회군 산책, 럭키 피에로 또는 카페 휴식.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">15:00</div>
+          <div class="event-body">
+            <div class="event-title">♨️ 갓포 료칸 와카마쓰 체크인</div>
+            <div class="event-desc">유노카와 온천 이동 (체크인 15:00–18:00). 신관 일본식방 10+6 다다미 오션뷰에서 휴식 및 노천온천.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">저녁</div>
+          <div class="event-body">
+            <div class="event-title">🍱 료칸 가이세키 석식</div>
+            <div class="event-desc">와카마쓰 정통 가이세키 요리 감상 및 온천욕.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day 4 -->
+    <section id="day4">
+      <div class="day-header">
+        <h2>Day 4 · 12월 13일 (일)</h2>
+        <span>료칸 조식 · 하코다테 공항 귀국</span>
+      </div>
+      <div class="timeline">
+        <div class="event">
+          <div class="time">오전</div>
+          <div class="event-body">
+            <div class="event-title">🍵 료칸 조식 &amp; 체크아웃 (11:00)</div>
+            <div class="event-desc">아침 온천욕 및 조식 후 여유롭게 체크아웃.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">오후</div>
+          <div class="event-body">
+            <div class="event-title">✈️ 하코다테 공항 이동 &amp; 귀국</div>
+            <div class="event-desc">유노카와에서 하코다테 공항까지 택시로 약 10분 소요. 면세점 쇼핑 후 귀국.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meal Summary -->
+    <section id="meals">
+      <h2 class="section-title">🍽️ 식사 요약표</h2>
+      <div class="card table-wrap">
         <table>
           <thead>
             <tr>
-              <th>이용 수단 / 장소</th>
-              <th>애플페이·실물 스이카</th>
-              <th>대안 결제 수단 &amp; 주의사항</th>
+              <th>날짜</th>
+              <th>조식</th>
+              <th>점심</th>
+              <th>저녁</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>하코다테 시덴 (노면전차)</td><td><span class="badge-ok">가능</span></td><td>승·하차 시 태그 · 모바일 1일권 이용 시 리더기에 폰 태그 주의</td></tr>
-            <tr><td>하코다테 버스 (5계통 포함)</td><td><span class="badge-ok">가능</span></td><td>ICAS nimoca 상호이용 · 현금 가능</td></tr>
-            <tr><td>하코다테 테이산 공항 셔틀버스</td><td><span class="badge-no">불가</span></td><td>현금 또는 신용카드·애플페이 컨택리스(터치 결제) 이용</td></tr>
-            <tr><td>JR 하코다테역 ↔ 오누마코엔역</td><td><span class="badge-no">불가</span></td><td>신하코다테호쿠토역까지만 IC 지원 · 발권기/창구에서 종이 승차권 구매 필수</td></tr>
-            <tr><td>와카마쓰 료칸 현장 결제</td><td><span class="badge-ok">가능</span></td><td>현금 불가 · 카드 / 교통계 IC / QR만 가능 (해외결제 카드 함께 지참 권장)</td></tr>
+            <tr>
+              <td><strong>12/10 (목)</strong></td>
+              <td>—</td>
+              <td>이동 중 / 현지 자유식</td>
+              <td>🍣 스시 (마루카츠 수산 / 스시 나유타 / 하코다테 스시 중 선택)</td>
+            </tr>
+            <tr>
+              <td><strong>12/11 (금)</strong></td>
+              <td>라비스타 조식</td>
+              <td>🍜 아지사이 라멘 / 럭키 피에로</td>
+              <td>🐑 징기스칸 다이코쿠 고료가쿠점</td>
+            </tr>
+            <tr>
+              <td><strong>12/12 (토)</strong></td>
+              <td>라비스타 조식</td>
+              <td>아침시장 / 모토마치 자유식</td>
+              <td>🍱 와카마쓰 가이세키 석식</td>
+            </tr>
+            <tr>
+              <td><strong>12/13 (일)</strong></td>
+              <td>와카마쓰 조식</td>
+              <td>공항 / 귀국</td>
+              <td>—</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 4. Meals & Restaurants -->
-    <section id="meals">
-      <div class="section-head">
-        <h2 class="section-title">🍽️ 식사 요약표 &amp; 주요 식당 정보</h2>
-        <p class="section-desc">전화번호를 누르면 모바일에서 바로 발신할 수 있습니다.</p>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>날짜</th><th>아침</th><th>점심</th><th>간식</th><th>저녁</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>12/10 (목)</strong></td><td>—</td><td>—</td><td>🍔 럭키 삐에로 / 스프 바</td><td>🍣 다이몬 후쿠즈시</td></tr>
-            <tr><td><strong>12/11 (금)</strong></td><td>🦀 차무 (아침시장)</td><td>🍛 오쿠시바 상점</td><td>롯카테이 카페</td><td>🐑 지비에 다이몬 히츠지테이<br /><span style="font-size:11.8px;color:var(--text-muted);">(옵션: 히츠지테이 본점)</span></td></tr>
-            <tr class="only-a-row"><td><strong>12/12 (토) · 1안</strong></td><td>🍳 라비스타 조식(선택)</td><td>🍜 아지사이 구레나이점<br /><span style="font-size:11.8px;color:var(--text-muted);">(옵션: 지요켄)</span></td><td>스나플스 치즈 오믈렛</td><td>🍱 와카마쓰 가이세키</td></tr>
-            <tr class="only-b-row"><td><strong>12/12 (토) · 2안</strong></td><td>간단 조식</td><td>🍜 아지사이 구레나이점<br /><span style="font-size:11.8px;color:var(--text-muted);">(옵션: 지요켄)</span></td><td>🍡 누마노야 오누마 당고</td><td>🍱 와카마쓰 가이세키</td></tr>
-            <tr><td><strong>12/13 (일)</strong></td><td>🍚 와카마쓰 조식</td><td>🍽️ 공항 구루메 포트</td><td>🍡 긴게쓰 당고 (선택)</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="rest-grid">
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🍣 다이몬 후쿠즈시</span><span class="tag tag-food">사전 예약 필수</span></div>
-          <div class="rest-meta">16:00–22:00 · 일 휴무 · 다이몬</div>
-          <a class="rest-phone" href="tel:050-5492-2363">📞 050-5492-2363</a>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🐑 지비에 다이몬 히츠지테이</span><span class="tag tag-food">2일차 추천 메인</span></div>
-          <div class="rest-meta">월 17:00–23:00 / 화~일 17:00–23:30 · 20-3 Matsukazecho · 구글 예약 가능</div>
-          <a class="rest-phone" href="tel:+818090188138">📞 +81 80-9018-8138</a>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🐑 히츠지테이 본점</span><span class="tag tag-opt">2일차 옵션</span></div>
-          <div class="rest-meta">월~토 16:30–22:30 / 일 16:30–21:30 · 다이몬요코초 맞은편 · 이른 저녁 추천</div>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🍜 아지사이 구레나이점</span><span class="tag tag-food">3일차 메인</span></div>
-          <div class="rest-meta">11:00–22:00 (21:30 L.O.) · 셋째 목 휴무 · 라비스타 바로 옆</div>
-          <a class="rest-phone" href="tel:0138-26-1122">📞 0138-26-1122</a>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🍜 지요켄 (Jiyouken)</span><span class="tag tag-opt">3일차 옵션</span></div>
-          <div class="rest-meta">11:00–13:30 · 화~목 휴무 · 다이몬 로컬 시오라멘 노포 (13:30 마감 주의)</div>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🍔 럭키 삐에로 베이에어리어점</span><span class="tag tag-stay">1일차 간식</span></div>
-          <div class="rest-meta">10:00–21:00 · 연중무휴 · 라비스타 바로 옆 · 차이니즈 치킨버거</div>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🦀 차무 (아침시장)</span><span class="tag tag-opt">휴무 확인</span></div>
-          <div class="rest-meta">07:00–14:00 · 부정기 휴무 · 생우니 이쿠라동</div>
-          <a class="rest-phone" href="tel:0138-27-1749">📞 0138-27-1749</a>
-        </div>
-        <div class="rest-card">
-          <div class="rest-top"><span class="rest-name">🍛 오쿠시바 상점 / 🍡 누마노야</span><span class="tag tag-move">점심 · 간식</span></div>
-          <div class="rest-meta">오쿠시바(야나가와초 · 영업시간 사전 확인) · 누마노야(오누마코엔역 앞 08:30–18:00, 소진 마감)</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Fees -->
-    <section id="fees">
-      <div class="section-head">
-        <h2 class="section-title">💴 주요 입장료 &amp; 알뜰 팁</h2>
-      </div>
-      <div class="two-col">
-        <div class="table-wrap" style="margin-bottom:0;">
-          <table>
-            <thead><tr><th>장소</th><th>1인</th><th>2인</th></tr></thead>
-            <tbody>
-              <tr><td>🌃 하코다테산 로프웨이 (왕복)</td><td>1,800엔</td><td>3,600엔</td></tr>
-              <tr><td>⭐ 고료카쿠 타워</td><td>1,200엔</td><td>2,400엔</td></tr>
-              <tr><td>⛪ 구 공회당 + 영사관 (공통권)</td><td>500엔</td><td>1,000엔</td></tr>
-              <tr><td>🏯 하코다테 부교쇼</td><td>500엔</td><td>1,000엔</td></tr>
-              <tr><td>🐒 열대식물원 (원숭이 온천)</td><td>300엔</td><td>600엔</td></tr>
-            </tbody>
-          </table>
-          <div class="fee-total"><span>기본 입장료 합계 (5곳)</span><span>1인 4,300엔 · 2인 8,600엔</span></div>
-        </div>
-
-        <div class="card">
-          <strong style="display:block;margin-bottom:10px;font-size:14.5px;">💡 알뜰 팁 &amp; 무료 명소</strong>
-          <ul class="tip-list">
-            <li><strong>🏪 고료카쿠 타워 편의점 예매권</strong><span>세븐·로손·패밀리마트 1,080엔 구매 시 120엔 절약 + 매표 줄 단축</span></li>
-            <li><strong>🎫 모토마치 2관 공통권</strong><span>공회당·영사관 개별(600엔) 대신 공통권 500엔 구매</span></li>
-            <li><strong>🚆 2안 JR 열차 절약 팁</strong><span>보통열차(편도 680엔) 활용 시 특급(1,840엔) 대비 2인 편도 2,320엔 절약</span></li>
-          </ul>
-          <div class="free-chips">
-            <span class="free-chip">🆓 크리스마스 판타지</span>
-            <span class="free-chip">🆓 아카렌가 창고</span>
-            <span class="free-chip">🆓 하치만자카</span>
-            <span class="free-chip">🆓 고료카쿠 공원</span>
-            <span class="free-chip">🆓 유노카와 족욕</span>
-            <span class="free-chip">🆓 트라피스틴 수도원</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Checklist -->
+    <!-- Checklist -->
     <section id="checklist">
-      <div class="section-head">
-        <h2 class="section-title">✅ 출발 전 체크리스트</h2>
-        <p class="section-desc">체크 상태는 현재 브라우저에 자동 저장됩니다.</p>
-      </div>
+      <h2 class="section-title">✅ 출발 전 체크리스트</h2>
       <div class="card">
-        <div class="progress-row">
-          <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
-          <span class="progress-text" id="progressText">0 / 10 완료</span>
-        </div>
-        <div class="check-grid" id="checkGrid">
-          <label class="check-item"><input type="checkbox" data-id="c1" /><span>🍣 다이몬 후쿠즈시 12/10(목) 19:00 2인 예약</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c2" /><span>🐑 지비에 다이몬 히츠지테이 12/11(금) 18:00 예약</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c3" /><span>♨️ 와카마쓰 15:30 도착 예정 메일 (info@wakamatsuryokan.com)</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c4" /><span>🍳 라비스타 조식(12/12) 추가 여부 결정</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c5" /><span>🏪 편의점에서 고료카쿠 타워 예매권(1,080엔) 구매</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c6" /><span>🚆 (2안 시) JR 오누마 열차 시간표 확인 &amp; 종이 승차권 구매 메모</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c7" /><span>💵 소액 엔화 현금 준비 (열대식물원 300엔 · 먹이 100엔 · 간식)</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c8" /><span>💳 해외결제 카드 &amp; 애플페이 스이카 충전 (와카마쓰·공항 셔틀용)</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c9" /><span>🧤 겨울 방한용품 (미끄럼 방지 신발/아이젠 · 장갑 · 핫팩)</span></label>
-          <label class="check-item"><input type="checkbox" data-id="c10" /><span>🧣 유노카와 무료 족욕탕용 작은 수건 챙기기</span></label>
-        </div>
+        <ul class="checklist" id="todo-list">
+          <li><input type="checkbox" data-id="c1"><span>징기스칸 다이코쿠 고료가쿠점 예약 확인</span></li>
+          <li><input type="checkbox" data-id="c2"><span>갓포 료칸 와카마쓰 예약 확인 (잇큐: IK1747353930)</span></li>
+          <li><input type="checkbox" data-id="c3"><span>라 비스타 하코다테 베이 예약 바우처 저장</span></li>
+          <li><input type="checkbox" data-id="c4"><span>JR 오누마 공원 열차 시간표 확인</span></li>
+          <li><input type="checkbox" data-id="c5"><span>방한용품 (미끄럼 방지 신발, 핫팩, 장갑, 목도리) 챙기기</span></li>
+        </ul>
       </div>
     </section>
 
-    <div class="footer-note">
-      ※ 동계 기상·현지 사정에 따라 로프웨이, 불꽃놀이, JR 열차·버스 시간표 및 식당 영업시간이 변동될 수 있으니 방문 전 공식 안내를 한 번 더 확인하세요.
-    </div>
   </main>
 
-  <div class="toast" id="toast">클립보드에 복사되었습니다!</div>
+  <footer>
+    Hakodate Winter Trip 2026 · GitHub Pages Ready
+  </footer>
 
   <script>
-    (function () {
-      const radioA = document.getElementById('planRadioA');
-      const radioB = document.getElementById('planRadioB');
-      const navDay3 = document.getElementById('navDay3');
-      const ovDay3 = document.getElementById('ovDay3');
-      const themeBtn = document.getElementById('themeToggle');
-      const printBtn = document.getElementById('printBtn');
-      const copyBtn = document.getElementById('copyBtn');
-      const toastEl = document.getElementById('toast');
+    function copyCode() {
+      const code = document.getElementById('res-code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = '복사됨!';
+        setTimeout(() => btn.innerText = '복사', 1500);
+      });
+    }
 
-      function getCurrentPlan() {
-        return (radioB && radioB.checked) ? 'b' : 'a';
-      }
+    // Save checklist state in localStorage
+    const checkboxes = document.querySelectorAll('#todo-list input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      const id = cb.dataset.id;
+      const saved = localStorage.getItem('hakodate_' + id) === 'true';
+      cb.checked = saved;
+      if (saved) cb.parentElement.classList.add('checked');
 
-      function syncPlanUI(plan) {
-        if (radioA && radioB) {
-          radioA.checked = (plan !== 'b');
-          radioB.checked = (plan === 'b');
-        }
-        const target = (plan === 'b') ? '#day3b' : '#day3a';
-        if (navDay3) navDay3.setAttribute('href', target);
-        if (ovDay3) ovDay3.setAttribute('href', target);
-        try { localStorage.setItem('hakodate_plan_v2', plan); } catch (e) {}
-      }
-
-      if (radioA) radioA.addEventListener('change', function () { if (radioA.checked) syncPlanUI('a'); });
-      if (radioB) radioB.addEventListener('change', function () { if (radioB.checked) syncPlanUI('b'); });
-
-      // Keyboard accessibility for label tabs
-      document.querySelectorAll('.plan-btn').forEach(function (lbl) {
-        lbl.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            lbl.click();
-          }
-        });
+      cb.addEventListener('change', () => {
+        localStorage.setItem('hakodate_' + id, cb.checked);
+        cb.parentElement.classList.toggle('checked', cb.checked);
       });
 
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        if (themeBtn) themeBtn.textContent = (theme === 'dark') ? '☀️ 라이트' : '🌙 다크';
-        try { localStorage.setItem('hakodate_theme_v2', theme); } catch (e) {}
-      }
-
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          const cur = document.documentElement.getAttribute('data-theme');
-          applyTheme(cur === 'dark' ? 'light' : 'dark');
-        });
-      }
-
-      if (printBtn) {
-        printBtn.addEventListener('click', function () { window.print(); });
-      }
-
-      const STORE_KEY = 'hakodate_check_v2';
-      function updateProgress() {
-        const boxes = document.querySelectorAll('#checkGrid input[type="checkbox"]');
-        if (!boxes.length) return;
-        const done = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
-        const fill = document.getElementById('progressFill');
-        const text = document.getElementById('progressText');
-        if (fill) fill.style.width = Math.round((done / boxes.length) * 100) + '%';
-        if (text) text.textContent = done + ' / ' + boxes.length + ' 완료';
-      }
-
-      function initChecklist() {
-        let saved = {};
-        try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
-        document.querySelectorAll('#checkGrid input[type="checkbox"]').forEach(function (b) {
-          const id = b.getAttribute('data-id');
-          if (saved[id]) {
-            b.checked = true;
-            if (b.closest('.check-item')) b.closest('.check-item').classList.add('done');
-          }
-          b.addEventListener('change', function () {
-            if (b.closest('.check-item')) b.closest('.check-item').classList.toggle('done', b.checked);
-            saved[id] = b.checked;
-            try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
-            updateProgress();
-          });
-        });
-        updateProgress();
-      }
-
-      const COPY_TEXT = {
-        a: `🎄 하코다테 겨울 여행 3박 4일 (1안 · 베이 여유)
-📅 2026.12.10(목) – 12.13(일) · 2인
-✈️ 제주항공 (13:10→15:30 / 16:30→19:30)
-🏨 라비스타 2박(1800309888) · ♨️ 와카마쓰 1박(IK1747243170)
-
-[1일차 · 12/10(목)]
-• 15:30 공항 도착 → 16:30 라비스타 체크인 (택시 3,800~4,100엔 / 셔틀 2인 1,400엔)
-• 16:45 럭키 삐에로 베이에어리어점 간식
-• 17:45 크리스마스 판타지 (18:00 불꽃놀이 / 18:30 트리 점등)
-• 18:50 저녁: 다이몬 후쿠즈시 (예약 · 택시 700엔)
-• 20:10 하코다테산 야경 (맑을 시 선택 · 택시 700~900엔) → 21:15 온천
-
-[2일차 · 12/11(금)]
-• 08:00 아침시장 차무 → 09:30 모토마치·하치만자카
-• 11:30 점심: 오쿠시바 스프카레 (시덴 2인 500~600엔)
-• 14:00 고료카쿠 공원·부교쇼 → 15:30 타워 일몰·호시노유메
-• 18:00 저녁: 지비에 다이몬 히츠지테이 (옵션: 히츠지테이 본점)
-• 19:45 하치만자카 야경 / 하코다테산(선택)
-
-[3일차 · 12/12(토)]
-• 08:00 라비스타 조식(선택) → 09:30 아카렌가 창고·오르골당 쇼핑
-• 11:00 체크아웃(짐 보관) → 아지사이 구레나이점 (옵션: 지요켄)
-• 13:00 유노카와 이동 (택시 2,100~2,500엔) → 14:30 열대식물원(현금 300엔)
-• 15:30 와카마쓰 체크인 & 가이세키 (현장결제 현금 불가)
-
-[4일차 · 12/13(일)]
-• 08:00 조식·온천 → 10:30 체크아웃(료칸 짐 보관)
-• 10:42 트라피스틴 수도원 왕복 (5계통 10:42→11:00 / 12:10→12:28 · 2인 왕복 1,200엔, 택시 편도 1,400~1,500엔)
-• 12:30 유쿠라 신사 & 유노카와 족욕탕
-• 13:20 공항 이동 (셔틀 13:22/13:32/13:42 2인 600엔 / 택시 1,400~2,000엔) → 16:30 출발`,
-
-        b: `🎄 하코다테 겨울 여행 3박 4일 (2안 · 오누마 공원 포함)
-📅 2026.12.10(목) – 12.13(일) · 2인
-✈️ 제주항공 (13:10→15:30 / 16:30→19:30)
-🏨 라비스타 2박(1800309888) · ♨️ 와카마쓰 1박(IK1747243170)
-
-[1일차 · 12/10(목)]
-• 15:30 공항 도착 → 16:30 라비스타 체크인 (택시 3,800~4,100엔 / 셔틀 2인 1,400엔)
-• 16:45 럭키 삐에로 간식 & 아카렌가 창고 구경
-• 17:45 크리스마스 판타지 (18:00 불꽃놀이 / 18:30 트리 점등)
-• 18:50 저녁: 다이몬 후쿠즈시 (예약 · 택시 700엔)
-• 20:10 하코다테산 야경 (맑을 시 선택) → 21:15 온천
-
-[2일차 · 12/11(금)]
-• 08:00 아침시장 차무 → 09:30 모토마치·하치만자카
-• 11:30 점심: 오쿠시바 스프카레 → 14:00 고료카쿠 공원·부교쇼 → 15:30 타워 일몰
-• 18:00 저녁: 지비에 다이몬 히츠지테이 (옵션: 히츠지테이 본점)
-• 19:45 하치만자카 야경 / 하코다테산(선택)
-
-[3일차 · 12/12(토)]
-• 08:00 체크아웃(호텔 무료 짐 보관) → 하코다테역 도보 15분
-• JR 하코다테→오누마코엔 (08:23 보통 680엔 / 08:56 특급 1,840엔 · 스이카 불가)
-• 09:30 오누마 설경 산책(오시마 코스) → 11:15 누마노야 당고
-• JR 복귀 (12:07 특급→12:33 착 / 12:20 보통→13:05 착)
-• 점심: 아지사이 구레나이점 (옵션: 다이몬 지요켄 13:30 마감)
-• 13:50 호텔 짐 회수 → 와카마쓰 택시(2,100~2,500엔) → 14:30 열대식물원(현금) → 15:30 체크인
-
-[4일차 · 12/13(일)]
-• 08:00 조식·온천 → 10:30 체크아웃(료칸 짐 보관)
-• 10:42 트라피스틴 수도원 왕복 (5계통 10:42→11:00 / 12:10→12:28 · 2인 왕복 1,200엔)
-• 12:30 유쿠라 신사 & 유노카와 족욕탕
-• 13:20 공항 이동 (셔틀 13:22/13:32/13:42 2인 600엔 / 택시 1,400~2,000엔) → 16:30 출발`
-      };
-
-      function showToast(msg) {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
-      }
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          const p = getCurrentPlan();
-          const txt = COPY_TEXT[p];
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () {
-              showToast(p === 'a' ? '1안 일정이 복사되었습니다!' : '2안 일정이 복사되었습니다!');
-            }).catch(function () { fallbackCopy(txt); });
-          } else {
-            fallbackCopy(txt);
-          }
-        });
-      }
-
-      function fallbackCopy(txt) {
-        const ta = document.createElement('textarea');
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('일정이 복사되었습니다!');
-        } catch (e) {
-          showToast('복사에 실패했습니다.');
+      cb.parentElement.addEventListener('click', (e) => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event('change'));
         }
-        document.body.removeChild(ta);
-      }
-
-      try {
-        const th = localStorage.getItem('hakodate_theme_v2');
-        if (th === 'light' || th === 'dark') applyTheme(th);
-        const pl = localStorage.getItem('hakodate_plan_v2');
-        if (pl === 'a' || pl === 'b') syncPlanUI(pl);
-      } catch (e) {}
-      initChecklist();
-    })();
+      });
+    });
   </script>
 </body>
 </html>
